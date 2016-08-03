@@ -1,5 +1,3 @@
 # Welcome to the vjs wiki!
 
-## Introduction
-
-### What is VJS?
+Please refer the [VJS GIT Home](http://git.vjs.kr)!
