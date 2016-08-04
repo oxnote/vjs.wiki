@@ -222,12 +222,13 @@ function onSuccess(xhr,data){
 var data = {여러데이터};
 v.extend(data, app.token);
 v.post(apiUri + 'stest',data).then(onSuccess)
-  .error(function(err, xhr, status){
-    if(status==300){
+  .error(function(err, xhr){
+    if(xhr.status==300){
        //vtoken과 vtoken2를 함께 전송
        data['vtoken2']=localStorage.setItem('vtoken2');
        v.post(apiUri + 'stest',data).then(onSuccess)
-       .error(err,xhr,status){
+       .error(err){
+          console.log(err);    
        }
      }
    }
