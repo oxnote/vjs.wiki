@@ -16,7 +16,34 @@ VJS는 ajax 기반 비동기 솔루션이므로 일반적으로 쿠키를 이용
 취약점이 있습니다.
 
 ## 초기 로그인 정보 및 자격 취득 과정
-통상적으로 로그인합니다. 이때 서버는 접속자의 최종 단말 정보(IP:PORT)를 이용해 세션을 만듭니다.
+통상적으로 로그인합니다. 이때 서버는 접속자의 최종 단말 정보(IP:PORT)를 이용해 세션을 만듭니다. 
+세션 정보는 DB를 이용해 저장하도록 하겠습니다. 필요에 따라 다른 방식으로도 가능하지만 일단
+여기에서는 MYSQL 데이터베이스에 세션 정보를 관리하는 예를 들어 설명합니다.
+
+## 데이터베이스 및 테이블 준비
+아래 스크립트를 이용해 세션을 저장할 테이블을 만듭니다.
+
+```sql
+CREATE TABLE `session` (
+	`id` INT(11) NOT NULL AUTO_INCREMENT COMMENT '고유일련번호',
+	`ep` VARCHAR(30) NOT NULL COMMENT '엔드포인트',
+	`token` VARCHAR(50) NOT NULL COMMENT '세션토큰',
+	`token2` VARCHAR(50) NOT NULL COMMENT 'EP변경인증토큰',
+	`userid` VARCHAR(20) NOT NULL COMMENT '사용자아이디',
+	`timeout` INT(11) NOT NULL DEFAULT '10' COMMENT '세션타임아웃',
+	`started_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '세션시작시간',
+	`last_accessed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '자동업데이트시간',
+	PRIMARY KEY (`id`),
+	UNIQUE INDEX `token` (`token`, `token2`),
+	UNIQUE INDEX `userid` (`userid`)
+)
+COMMENT='세션 데이터베이스'
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=14
+;
+```
+
 
 ```php
 //사용자 정보가 올바르면
