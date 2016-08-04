@@ -191,6 +191,64 @@ v.post(apiUri + 'login', {id:'test',passwd:'test'}).then(
 });
 ```
 
+## 세션 사용
 
+### 서버측 코드
+VSession의 check함수를 이용합니다.
+check()함수는 세션이 유효하면 true, 아니면 false를 리턴합니다.
+한가지 예외는 EP가 변경되어 원래의 브라우저인지 확인할 수 없을때 내부적으로
+300 코드를 전송합니다. 이 경우 false가 반환되지만 오류 처리는 하지 않습니다.
+false가 전달될때 실패한 이유는 VSession->ERROR 전역 변수에 저장됩니다.
+```php
+function stest(){
+  $s = new VSession();
+  //true이면 성공처리
+  if ($s->check()) echo 'success';
+  else {
+    if (!empty($s->ERROR)){
+       //에러처리
+       echo $s->ERROR;
+    }
+  }
+}
+```
+
+### 클라이언트측 코드
+
+```javascript
+function onSuccess(xhr,data){
+   //성공처리
+}
+var data = {여러데이터};
+v.extend(data, app.token);
+v.post(apiUri + 'stest',data).then(onSuccess)
+  .error(function(err, xhr, status){
+    if(status==300){
+       //vtoken과 vtoken2를 함께 전송
+       data['vtoken2']=localStorage.setItem('vtoken2');
+       v.post(apiUri + 'stest',data).then(onSuccess)
+       .error(err,xhr,status){
+       }
+     }
+   }
+});
+```
+
+## 세션 종료
+
+서버에서는 VSession.destroy()를 호출합니다.
+
+### 서버측 코드
+```php
+function logout(){
+  $s = new VSession();
+  $s->destroy();
+}
+```
+
+### 클라이언트측 코드
+```javascript
+v.post(apiUri+'logout',{vtoken:...});
+```
 
 
