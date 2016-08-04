@@ -46,7 +46,8 @@ AUTO_INCREMENT=14
 
 ## 세션 처리용 클래스
 이번 예제에서는 PHP를 사용할 것이므로 다음과 같은 세션 처리용 클래스 VSession를 만들고 VSession.php로 저장합니다.
-이 클래스에서 사용한 MYSQL.php는 
+이 클래스에서 사용한 소스는 [epsession GIT  저장소](https://github.com/oxnote/epsession)에서 다운로드할 수 있습니다.
+
 ```php
 <?php
 /*
