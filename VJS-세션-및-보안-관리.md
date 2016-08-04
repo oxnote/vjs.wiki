@@ -146,8 +146,51 @@ require_once "MYSQL.php";
 ?>
 ```
 
+## 세션 시작
+VSeeion 클래스의 start 메서드로 세션을 시작합니다.
+이때 Ajax 호출부에 token을 전달합니다. 이 과정은 쿠키를 전달하는 것과 같은 개념으로 생각하면 됩니다.
+단, 쿠키를 설정하는 경우 브라우저가 알아서(?) 처리해주는데 반해 AJax 세션에서는 브라우저를 대신하여
+직접 전달해준다는 것만 다릅니다.
 
+### 서버측 코드
 ```php
-//사용자 정보가 올바르면
+//RESTful API 함수부분
+function login(){
+include "Login.php";
+   $login = new Login('test','passwd');
+   $isValid = $login->validate();
+   if ($isValid){
+     $s = new VSession();
+     //test 계정 사용자의 세션 시작
+     //만료시간 30분
+     $token=$s->start('test',30);
+     echo $token;
+   } else {
+     //로그인 실패 처리
+   }
+}
+```
+
+### 클라이언트측 코드
+일반적인 ajax 호출 방법이 모두 적용되지만 여기에서는 vjs 기준으로 설명합니다.
+
+```javascript
+//v.sec.js에 포함되어 있는 CryptoJS를 이용해 아이디의 MD5해시를 저장
+//vjs v3에서는 v.md5로 사용할 수 있음.
+//이 정보는 엔드포인트가 달라져 엔드포인트 변경을 확인할때 서버로 함께
+//전송됨
+localStorage.setItem('vtoken2', CryptoJS.MD5('test').toString());
+
+//비동기 연결 및 응답 처리
+v.post(apiUri + 'login', {id:'test',passwd:'test'}).then(
+  function(xhr, data){
+     app.token=JSON.parse(data);
+     //{vtoken:서버전달 토큰} 생성됨
+  }).error(function(err, xhr, status){
+    //위 코드에서는 에러를 전달하지 않음.
+});
+```
+
+
 
 
