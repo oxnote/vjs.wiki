@@ -225,7 +225,7 @@ v.post(apiUri + 'stest',data).then(onSuccess)
   .error(function(err, xhr){
     if(xhr.status==300){
        //vtoken과 vtoken2를 함께 전송
-       data['vtoken2']=localStorage.setItem('vtoken2');
+       data['vtoken2']=localStorage.getItem('vtoken2');
        v.post(apiUri + 'stest',data).then(onSuccess)
        .error(err){
           console.log(err);    
