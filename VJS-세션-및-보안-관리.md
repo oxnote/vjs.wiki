@@ -33,6 +33,7 @@ CREATE TABLE `session` (
 	`timeout` INT(11) NOT NULL DEFAULT '10' COMMENT '세션타임아웃',
 	`started_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '세션시작시간',
 	`last_accessed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '자동업데이트시간',
+	`data` TEXT NULL,
 	PRIMARY KEY (`id`),
 	UNIQUE INDEX `token` (`token`, `token2`),
 	UNIQUE INDEX `userid` (`userid`)
